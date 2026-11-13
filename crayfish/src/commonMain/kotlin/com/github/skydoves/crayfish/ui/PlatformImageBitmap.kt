@@ -36,3 +36,12 @@ import com.github.skydoves.crayfish.decode.PlatformImage
  * case for exactly this reason and could never have caught it.
  */
 internal expect fun PlatformImage.toImageBitmap(): ImageBitmap?
+
+/**
+ * Wraps Compose pixels as a [PlatformImage], the reverse of [toImageBitmap], so an image drawn or
+ * edited with Compose can be handed to [com.github.skydoves.crayfish.encode.encodeImage].
+ *
+ * The pixels are shared, not copied: closing the returned image frees this [ImageBitmap] too, so
+ * only close it once the [ImageBitmap] is no longer used.
+ */
+public expect fun ImageBitmap.toPlatformImage(): PlatformImage

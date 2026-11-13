@@ -16,6 +16,7 @@
 package com.github.skydoves.crayfish.ui
 
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import com.github.skydoves.crayfish.decode.PlatformImage
 
@@ -23,3 +24,5 @@ internal actual fun PlatformImage.toImageBitmap(): ImageBitmap? =
   // `asImageBitmap` wraps the same underlying Bitmap rather than copying it, so a recycled bitmap
   // would hand Compose a drawable that throws when it is next drawn.
   if (bitmap.isRecycled) null else bitmap.asImageBitmap()
+
+public actual fun ImageBitmap.toPlatformImage(): PlatformImage = PlatformImage(asAndroidBitmap())

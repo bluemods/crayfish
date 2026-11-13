@@ -849,3 +849,7 @@ public final class com/github/skydoves/crayfish/ui/PainterCropSourceKt {
 	public static final fun rememberCropSource-3tKcejY (Landroidx/compose/ui/graphics/painter/Painter;Ljava/lang/String;Landroidx/compose/ui/unit/IntSize;Landroidx/compose/runtime/Composer;II)Lcom/github/skydoves/crayfish/decode/CropSource;
 }
 
+public final class com/github/skydoves/crayfish/ui/PlatformImageBitmap_skiaKt {
+	public static final fun toPlatformImage (Landroidx/compose/ui/graphics/ImageBitmap;)Lcom/github/skydoves/crayfish/decode/PlatformImage;
+}
+

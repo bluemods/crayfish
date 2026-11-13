@@ -17,6 +17,7 @@ package com.github.skydoves.crayfish.ui
 
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asComposeImageBitmap
+import androidx.compose.ui.graphics.asSkiaBitmap
 import com.github.skydoves.crayfish.decode.PlatformImage
 
 internal actual fun PlatformImage.toImageBitmap(): ImageBitmap? {
@@ -31,3 +32,5 @@ internal actual fun PlatformImage.toImageBitmap(): ImageBitmap? {
   // Kept for the rest: an unsupported colour type or a zero-sized bitmap does throw.
   return runCatching { bitmap.asComposeImageBitmap() }.getOrNull()
 }
+
+public actual fun ImageBitmap.toPlatformImage(): PlatformImage = PlatformImage(asSkiaBitmap())
